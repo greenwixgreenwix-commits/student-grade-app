@@ -1,6 +1,6 @@
 import streamlit as st
 
-st.title("🛒 Online Shop")
+st.title("Мен")
 
 st.write("Электроника интернет-дүкені")
 
