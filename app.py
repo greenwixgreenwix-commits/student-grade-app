@@ -6,7 +6,7 @@ st.set_page_config(
     page_icon="🎓"
 )
 
-st.title("Студенттердің бағасын есептеу жүйесі")
+st.title("мен")
 st.write("Үш пән бойынша бағаларыңызды енгізіңіз.")
 
 name = st.text_input("Студенттің аты-жөні")
