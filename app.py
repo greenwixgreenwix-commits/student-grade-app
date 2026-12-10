@@ -1,42 +1,41 @@
-
 import streamlit as st
 
-st.set_page_config(
-    page_title="Студент үлгерімі",
-    page_icon="🎓"
+st.title("🛒 Online Shop")
+
+st.write("Электроника интернет-дүкені")
+
+products = {
+    "Құлаққап": 5000,
+    "Пернетақта": 12000,
+    "Тінтуір": 4500,
+    "Монитор": 65000
+}
+
+product = st.selectbox(
+    "Тауарды таңдаңыз",
+    list(products.keys())
 )
 
-st.title("Студенттердің бағасын есептеу жүйесі")
-st.write("Үш пән бойынша бағаларыңызды енгізіңіз.")
+price = products[product]
 
-name = st.text_input("Студенттің аты-жөні")
+st.write("Тауар бағасы:", price, "тг")
 
-math_grade = st.number_input(
-    "Математика бағасы", min_value=0, max_value=100, value=0
+quantity = st.number_input(
+    "Тауар саны",
+    min_value=1,
+    max_value=100,
+    value=1
 )
 
-python_grade = st.number_input(
-    "Python бағасы", min_value=0, max_value=100, value=0
-)
+discount = st.checkbox("10% жеңілдік")
 
-web_grade = st.number_input(
-    "Web бағдарламалау бағасы", min_value=0, max_value=100, value=0
-)
+total = price * quantity
 
-if st.button("Орташа балды есептеу"):
-    if name.strip() == "":
-        st.warning("Аты-жөніңізді енгізіңіз.")
-    else:
-        average = (math_grade + python_grade + web_grade) / 3
+if discount:
+    total = total * 0.9
 
-        st.subheader(f"Нәтиже: {name}")
-        st.metric("Орташа балл", f"{average:.2f}")
+st.metric("Жалпы төлем", f"{total:.0f} тг")
 
-        if average >= 85:
-            st.success("Өте жақсы нәтиже!")
-        elif average >= 70:
-            st.info("Жақсы нәтиже!")
-        elif average >= 50:
-            st.warning("Қанағаттанарлық нәтиже.")
-        else:
-            st.error("Үлгерімді жақсарту қажет.")
+if st.button("Тапсырыс беру"):
+    st.success("Тапсырысыңыз қабылданды!")
+    st.balloons()
